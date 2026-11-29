@@ -2,6 +2,10 @@
 
 This file provides guidance to coding agents (including Claude Code) working in this repository.
 
+## User choice
+
+**The user decides** (the [user-choice skill](.agents/skills/user-choice/SKILL.md)): checks report signs, never verdicts, and every install or update says what, from where and at what risk. Follow it before changing badges, warnings, checks, confirmations or update sources.
+
 ## What this is
 
 `mazillka/deckyhub` is an umbrella repository with no code of its own. It pins four DeckyHub repositories as git submodules:

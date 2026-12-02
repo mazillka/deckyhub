@@ -1,0 +1,32 @@
+---
+name: release-notes
+description: What the deckyhub umbrella repository says when it pins new commits, and where each repository's real release notes live. Use when bumping the pinned submodules or asked for release notes across the repositories.
+---
+
+# Release notes and the umbrella repository
+
+This repository has no releases and no code. Each repository writes its own notes: use that repository's `release-notes` skill (`deckyhub-plugin`, `deckyhub-registry`, `deckyhub-ext` and `deckyhub-site` each have one). What this repository records is **which commits are pinned together**.
+
+## The rules (the same in every DeckyHub repository)
+
+- **Write for the person deciding whether to update**, in plain words: what they will see or can now do. Not file, function or script names, commit hashes, pull request numbers, version-bump commits, a "What's Changed" list or a "Full Changelog" link.
+- **Cover everything since the previous release**, described as it ends up. A feature renamed or moved twice is one line in its final form. A release also covers what an earlier pre-release said, because many readers skip pre-releases.
+- **Group under New, Changed and Fixed** (leave out empty groups). Internal-only work (refactors, tests, tooling, dependency updates) is at most a short **Under the hood** list. Add **Try it on your device** when the release touches the interface, controller navigation or installing: a short list of what to check by hand.
+- **Say exactly what was and wasn't tested.** Write "checked on a device", "only in automated tests" or "not tried on a device" as the case is, and say which part needs testers. Never write that every release, or this one, is tested on real hardware unless it was: that is a promise about the future that the next pre-release breaks.
+- **Say what it depends on.** If a feature needs data or a release in another repository, or shows up only after the website's next release, say so in one line.
+- **Say which text is machine-translated** when a release adds text in other languages: one line, "New text in other languages is machine-translated."
+- **Wording:** say "your device", "Decky plugins" or "Decky Loader", never "Steam Deck" or "your Deck": DeckyHub runs wherever Decky Loader does. No verdicts ("safe", "risky"); say what a check found and what it can't show.
+
+## How
+
+1. Find the range: the previous release tag of the same kind (see below) up to this one. List the changes: `git log --no-merges <previous>..<tag>`. Read what each one changes for a user; don't copy the titles.
+2. Draft the notes in a file, outside the repository's working tree. Read them back against the rules: every claim true of this tag, every link working, nothing internal left.
+3. Publish with `gh release edit <tag> --notes-file <file>` only when the user asked for the release or approves the notes. Never move a published tag to fix its notes: edit the notes in place.
+4. Check it: `gh release view <tag>` shows the notes you wrote, the pre-release flag is right and nothing the workflow adds later was dropped.
+
+## Only in this repository
+
+- **A pin pull request's title** names what moved, in words: `chore: pin the plugin to 3.4.10 and the registry to its 2026.11.24 release`. Name a release (its version or tag) where the pinned commit is one; otherwise say "the current registry" and give no number.
+- **Its description** lists each submodule that moved, from which release or commit to which, with a link to that release's notes. Say when a pin isn't a release (a pre-release, or a commit on `main` between releases), and don't copy or rewrite the other repository's notes here.
+- **Pin to `main` commits that are pushed.** See the `submodules` skill. Tell the user if a repository's notes aren't written yet when you pin its release.
+- **A summary across repositories** (what changed in the whole project since a date) is built from each repository's published notes, by the rules above. Read them with `gh release view <tag> --repo mazillka/<repository>`; don't write it from commit titles.

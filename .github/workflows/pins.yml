@@ -1,0 +1,32 @@
+name: Submodule pins
+
+# Each pinned submodule commit must be on that repository's main: pinning anything else breaks
+# `git submodule update` for everyone else (AGENTS.md, Rules).
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: |
+          status=0
+          while read -r mode type sha path; do
+            [[ "$mode" == 160000 ]] || continue
+            repo=$(git config -f .gitmodules --get "submodule.$path.url" | sed -E 's#^https://github.com/##; s#\.git$##')
+            # "identical" or "behind": the pinned commit is main itself or in its history.
+            result=$(gh api "repos/$repo/compare/main...$sha" --jq .status 2>&1) || result="not found"
+            echo "$path ${sha:0:7}: $result"
+            [[ "$result" == identical || "$result" == behind ]] || status=1
+          done < <(git ls-tree HEAD)
+          exit $status
+        env:
+          GH_TOKEN: ${{ github.token }}

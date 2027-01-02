@@ -1,13 +1,13 @@
 ---
 name: cross-repo-change
-description: Plan, order and test a DeckyHub change that spans the plugin, registry, or browser extension - the plugin reading a new apps.json, releases.json or stats.json field, a registry schema or file change, a new audit warning, renaming something both use, or testing the plugin against registry data that isn't published yet. Use whenever one repository's change depends on the other's.
+description: Plan, order and test a DeckyHub change that spans the plugin, registry, browser extension, or website - the plugin reading a new apps.json, releases.json or stats.json field, a registry schema or file change, a new audit warning, renaming something both use, or testing the plugin against registry data that isn't published yet. Use whenever one repository's change depends on the other's.
 ---
 
 # Changes across DeckyHub repositories
 
 The registry is data every installed DeckyHub reads; the plugin is the reader. A registry change on `main` reaches every install, including old releases nobody updates, on their next restart. A plugin change reaches users only as they update. So the two never ship together: the data comes first and stays compatible with every released plugin.
 
-The extension also consumes registry catalog, audit and scan data; check its `extension/src/background.js` and `extension/src/contentscript.js` when changing those contracts. Account for both readers and their cached or older data when relevant.
+The extension also consumes registry catalog, audit and scan data; check its `extension/src/background.ts` and `extension/src/contentscript.ts` (with `extension/src/content/`) when changing those contracts. The website builds from the same data: its `AGENTS.md` says which files follow a badge, warning or scan change. Account for all readers and their cached or older data when relevant.
 
 For plugin and registry changes, read both `compatibility` skills: `deckyhub-registry/.agents/skills/compatibility/SKILL.md` lists every file the plugin reads, from which branch, and the reader in the plugin's code; `deckyhub-plugin/.agents/skills/compatibility/SKILL.md` covers the plugin's side.
 

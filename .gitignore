@@ -2,6 +2,9 @@
 # Anything else there is a scratch worktree of a submodule, which must never be added.
 /*/
 !/.agents/
+!/.claude/
+/.claude/*
+!/.claude/skills/
 !/.github/
 !/deckyhub-plugin/
 !/deckyhub-registry/

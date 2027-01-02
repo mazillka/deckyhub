@@ -1,6 +1,6 @@
 ---
 name: cross-repo-change
-description: Plan, order and test a DeckyHub change that spans the plugin, registry, or browser extension - the plugin reading a new apps.json, releases.json or stats.json field, a registry schema or file change, a new audit warning, renaming something both use, or testing the plugin against registry data that isn't published yet. Use whenever one repository's change depends on the other's.
+description: Plan, order and test a DeckyHub change that spans the plugin, registry, browser extension, or website - the plugin reading a new apps.json, releases.json or stats.json field, a registry schema or file change, a new audit warning, renaming something both use, or testing the plugin against registry data that isn't published yet. Use whenever one repository's change depends on the other's.
 ---
 
 # Changes across DeckyHub repositories

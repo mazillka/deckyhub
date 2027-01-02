@@ -1,0 +1,9 @@
+# Opens a pull request when a submodule's main moves past the pinned commit (.gitmodules names the branch).
+version: 2
+updates:
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: chore

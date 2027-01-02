@@ -14,6 +14,7 @@ Use these project skills when working in this repository. Each lives in `.agents
 
 Also follow the relevant skills provided by each submodule:
 
-- `deckyhub-plugin/.agents/skills/`: `branches`, `compatibility`, `deck-test`, `deckyhub-registry`, `localization`, `update-dependencies` (overview in `deckyhub-plugin/SKILLS.md`).
-- `deckyhub-registry/.agents/skills/`: `audit-warnings`, `branches`, `compatibility`, `deckyhub-registry`, `review-plugin-submission`, `ship-registry`.
-- `deckyhub-ext/.agents/skills/`: `extension-development`, `registry-data`.
+- `deckyhub-plugin/.agents/skills/`: `branches`, `code-quality`, `compatibility`, `deck-test`, `deckyhub-registry`, `localization`, `no-duplication`, `plan-then-implement`, `readable-code`, `refresh-screenshots`, `regression-guard`, `release-notes`, `remote-install`, `safe-edits`, `test-hygiene`, `token-efficiency`, `ui-style-parity`, `update-dependencies`, `user-choice` (overview in `deckyhub-plugin/SKILLS.md`).
+- `deckyhub-registry/.agents/skills/`: `audit-warnings`, `branches`, `compatibility`, `deckyhub-registry`, `plan-then-implement`, `regression-guard`, `release-notes`, `review-plugin-submission`, `safe-edits`, `same-name-plugins`, `ship-registry`, `user-choice`.
+- `deckyhub-ext/.agents/skills/`: `badge-parity`, `extension-development`, `manual-testing`, `registry-data`, `regression-guard`, `release-extension`, `release-notes`, `safe-edits`, `update-dependencies`, `user-choice` (overview in `deckyhub-ext/SKILLS.md`).
+- `deckyhub-site/.agents/skills/`: `branches`, `localization`, `release-notes`, `remote-install`, `seo-and-ai`, `user-choice`.

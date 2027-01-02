@@ -12,7 +12,7 @@ The umbrella goes stale silently: a pull request merges in a submodule's reposit
 ```bash
 git fetch -q origin && git status -sb | head -1                 # the umbrella itself: "behind N"?
 git submodule foreach -q 'git fetch -q --prune origin'
-for d in deckyhub-plugin deckyhub-registry deckyhub-ext; do
+for d in deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site; do
   echo "$d pinned $(git rev-parse --short HEAD:$d), main $(git -C $d rev-parse --short origin/main), checked out $(git -C $d rev-parse --short HEAD) ($(git -C $d branch --show-current || echo detached))"
 done
 git status --short                                              # anything untracked at the root?

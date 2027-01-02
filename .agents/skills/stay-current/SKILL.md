@@ -12,14 +12,14 @@ The umbrella goes stale silently: a pull request merges in a submodule's reposit
 ```bash
 git fetch -q origin && git status -sb | head -1                 # the umbrella itself: "behind N"?
 git submodule foreach -q 'git fetch -q --prune origin'
-for d in deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site; do
+for d in deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site deckyhub-plugin-template; do
   echo "$d pinned $(git rev-parse --short HEAD:$d), main $(git -C $d rev-parse --short origin/main), checked out $(git -C $d rev-parse --short HEAD) ($(git -C $d branch --show-current || echo detached))"
 done
 git status --short                                              # anything untracked at the root?
 ```
 
 - **pinned ≠ main**: the pin is behind. Go to step 2.
-- **checked out ≠ what you mean to read**: say which commit you're reading before reviewing anything. For "the latest code", read `origin/develop` (all four submodules have it), plus any open pull request the user names; not whatever branch happens to be checked out.
+- **checked out ≠ what you mean to read**: say which commit you're reading before reviewing anything. For "the latest code", read `origin/develop` (`deckyhub-plugin-template` has only `main`), plus any open pull request the user names; not whatever branch happens to be checked out.
 - **Untracked folders at the root**: scratch worktrees. `.gitignore` keeps them out of commits; step 3 removes the finished ones.
 
 ## 2. Bump the pins

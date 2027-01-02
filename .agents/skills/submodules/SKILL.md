@@ -1,6 +1,6 @@
 ---
 name: submodules
-description: Manage the deckyhub umbrella repo's git submodules (plugin, registry, browser extension and website) - initialize them, bump the pinned commits, work and push inside a submodule, and repair a detached, dirty or missing submodule checkout. Use when cloning this repo, when asked to update, bump or sync the submodules, before committing a submodule pointer, or when `git submodule` reports an error.
+description: Manage the deckyhub umbrella repo's git submodules (plugin, registry, browser extension, website and plugin template) - initialize them, bump the pinned commits, work and push inside a submodule, and repair a detached, dirty or missing submodule checkout. Use when cloning this repo, when asked to update, bump or sync the submodules, before committing a submodule pointer, or when `git submodule` reports an error.
 ---
 
 # Submodules
@@ -11,6 +11,7 @@ description: Manage the deckyhub umbrella repo's git submodules (plugin, registr
 | `deckyhub-registry` | `https://github.com/mazillka/deckyhub-registry.git` | `main` |
 | `deckyhub-ext` | `https://github.com/mazillka/deckyhub-ext.git` | `main` |
 | `deckyhub-site` | `https://github.com/mazillka/deckyhub-site.git` | `main` |
+| `deckyhub-plugin-template` | `https://github.com/mazillka/deckyhub-plugin-template.git` | `main` |
 
 The umbrella records one commit per submodule. `branch = main` in `.gitmodules` only says which branch `git submodule update --remote` follows; the pinned commit is what everyone gets.
 
@@ -36,7 +37,7 @@ git submodule status          # " " pinned, "+" checked out elsewhere, "-" not i
 4. Commit only the pointers:
 
    ```bash
-   git add deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site
+   git add deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site deckyhub-plugin-template
    git commit -m "chore: bump submodules"
    ```
 

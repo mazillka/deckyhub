@@ -37,7 +37,7 @@
 
 ## Repositories
 
-This is the umbrella repository. It holds no code of its own: it pins four repositories as git submodules, so you can clone, browse and work on them together.
+This is the umbrella repository. It holds no code of its own: it pins five repositories as git submodules, so you can clone, browse and work on them together.
 
 | Folder | Repository | What it is |
 | --- | --- | --- |
@@ -45,6 +45,7 @@ This is the umbrella repository. It holds no code of its own: it pins four repos
 | `deckyhub-registry/` | [deckyhub-registry](https://github.com/mazillka/deckyhub-registry) | The plugin list DeckyHub shows on Discover, plus release data, download stats, safety checks and the search for new plugins |
 | `deckyhub-site/` | [deckyhub-site](https://github.com/mazillka/deckyhub-site) | The website, [deckyhub.com](https://deckyhub.com/) |
 | `deckyhub-ext/` | [deckyhub-ext](https://github.com/mazillka/deckyhub-ext) | The browser extension that shows safety information on GitHub |
+| `deckyhub-plugin-template/` | [deckyhub-plugin-template](https://github.com/mazillka/deckyhub-plugin-template) | A starting point for writing a Decky plugin that DeckyHub can list and update |
 
 ### How they fit together
 
@@ -94,6 +95,7 @@ This repository has nothing to build or test. Each project explains its own:
 | Registry | [Development](https://github.com/mazillka/deckyhub-registry#development) |
 | Website | [Development](https://github.com/mazillka/deckyhub-site#development) |
 | Browser extension | [Development](https://github.com/mazillka/deckyhub-ext#development) |
+| Plugin template | [README](https://github.com/mazillka/deckyhub-plugin-template#use-it) |
 
 ## Updating the pinned commits
 
@@ -101,7 +103,7 @@ All the submodules track `main`, their stable branch (`branch = main` in `.gitmo
 
 ```bash
 git submodule update --remote
-git add deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site
+git add deckyhub-plugin deckyhub-registry deckyhub-ext deckyhub-site deckyhub-plugin-template
 git commit -m "chore: bump submodules"
 ```
 
@@ -115,6 +117,7 @@ Issues and pull requests belong in the repository they're about:
 - adding, fixing or removing a plugin in the list → [deckyhub-registry](https://github.com/mazillka/deckyhub-registry/issues)
 - the website → [deckyhub-site](https://github.com/mazillka/deckyhub-site/issues)
 - the browser extension → [deckyhub-ext](https://github.com/mazillka/deckyhub-ext/issues)
+- the plugin template → [deckyhub-plugin-template](https://github.com/mazillka/deckyhub-plugin-template/issues)
 
 This repository takes only changes to itself: this README, the agent guides ([AGENTS.md](AGENTS.md)), its [skills](SKILLS.md) and the submodule pointers.
 

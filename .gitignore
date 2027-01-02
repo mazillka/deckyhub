@@ -10,6 +10,7 @@
 !/deckyhub-registry/
 !/deckyhub-ext/
 !/deckyhub-site/
+!/deckyhub-plugin-template/
 
 # Local test-run output
 /suite.log

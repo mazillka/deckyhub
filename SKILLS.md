@@ -18,3 +18,4 @@ Also follow the relevant skills provided by each submodule:
 - `deckyhub-registry/.agents/skills/`: `audit-warnings`, `branches`, `compatibility`, `deckyhub-registry`, `plan-then-implement`, `regression-guard`, `release-notes`, `review-plugin-submission`, `safe-edits`, `same-name-plugins`, `ship-registry`, `user-choice`.
 - `deckyhub-ext/.agents/skills/`: `badge-parity`, `extension-development`, `manual-testing`, `registry-data`, `regression-guard`, `release-extension`, `release-notes`, `safe-edits`, `update-dependencies`, `user-choice` (overview in `deckyhub-ext/SKILLS.md`).
 - `deckyhub-site/.agents/skills/`: `branches`, `localization`, `release-notes`, `remote-install`, `seo-and-ai`, `user-choice`.
+- `deckyhub-plugin-template/.agents/skills/`: `deck-test`, `readable-code`, `release`, `test-hygiene`, `update-dependencies`.

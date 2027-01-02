@@ -19,7 +19,7 @@ git status --short                                              # anything untra
 ```
 
 - **pinned ≠ main**: the pin is behind. Go to step 2.
-- **checked out ≠ what you mean to read**: say which commit you're reading before reviewing anything. For "the latest code", read `origin/develop` where the repository has one (plugin, registry), else `origin/main`, plus any open pull request the user names; not whatever branch happens to be checked out.
+- **checked out ≠ what you mean to read**: say which commit you're reading before reviewing anything. For "the latest code", read `origin/develop` (all four submodules have it), plus any open pull request the user names; not whatever branch happens to be checked out.
 - **Untracked folders at the root**: scratch worktrees. `.gitignore` keeps them out of commits; step 3 removes the finished ones.
 
 ## 2. Bump the pins
